@@ -1,0 +1,138 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linear Algebra Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700&family=Barlow&display=swap" rel="stylesheet"><style>
+:root{--bg:#141416;--card:#0f2a20;--ink:#f3ead8;--hi:#ff5566;--red:#59d6a0;--cr:#96101f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#3a0a12,var(--bg) 55%) fixed var(--bg);color:var(--ink);font:16px/1.6 Barlow,sans-serif;overflow-x:hidden}
+h1,h2,h3,.big{font-family:'Bodoni Moda',serif;line-height:1.05;margin:8px 0}
+.big{font-size:clamp(44px,13vw,120px);text-align:center}h2{font-size:34px;color:var(--hi)}
+nav{position:sticky;top:0;z-index:9;display:flex;gap:6px;overflow-x:auto;padding:10px;background:#141416ee}
+button{font:inherit;color:var(--ink);background:none;border:1px solid #f3ead855;border-radius:20px;padding:6px 14px;white-space:nowrap;cursor:pointer}
+button.on{background:var(--cr)}main{max-width:850px;margin:auto;padding:14px}
+.v{display:none}.v.on{display:block}
+.card{background:var(--card);border-radius:18px;padding:18px;margin:18px 0;box-shadow:0 -8px 30px #0008;animation:up .8s both}
+@keyframes up{from{opacity:0;transform:translateY(60px) rotateX(18deg)}}
+pre{overflow-x:auto;background:#0008;padding:12px;border-radius:10px;font-size:14px}pre span{display:block;animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateX(-30px)}}
+canvas{width:100%;height:220px}img{max-width:100%;border-radius:12px}
+.note{border:2px dashed #f3ead877;border-radius:12px;padding:30px;text-align:center}
+.hero{position:relative;text-align:center}.hero img,.ph{width:220px;height:260px;object-fit:cover;margin:-40px auto 0;display:block;position:relative;border-radius:110px 110px 12px 12px}.ph{background:var(--card);padding-top:110px}
+#role{display:inline-block;background:var(--ink);color:#141416;padding:6px 18px;border-radius:8px;font-size:24px;transition:transform .35s}
+#load{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;animation:out .6s 2.2s forwards}
+#load circle{stroke-dasharray:570;stroke-dashoffset:570;animation:d 2s forwards}@keyframes d{to{stroke-dashoffset:0}}@keyframes out{to{opacity:0;visibility:hidden}}
+.stage{height:250px;perspective:900px;display:grid;place-items:center}
+.ring{width:150px;height:110px;position:relative;transform-style:preserve-3d;animation:spin 24s linear infinite}.ring:hover{animation-play-state:paused}
+.ring button{position:absolute;inset:0;background:var(--cr);border-radius:12px;white-space:normal}
+@keyframes spin{from{transform:translateZ(-230px) rotateY(0)}to{transform:translateZ(-230px) rotateY(360deg)}}
+.mq{white-space:nowrap;overflow:hidden;opacity:.18}.mq div{display:inline-block;font:700 70px 'Bodoni Moda',serif;animation:mq 18s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #f3ead833;padding:6px;vertical-align:top}
+.bar{height:14px;background:var(--hi);border-radius:7px;animation:g 1.2s both;transform-origin:left}@keyframes g{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style></head><body>
+<div id="load"><svg width="220" height="220" viewBox="0 0 220 220"><circle cx="110" cy="110" r="90" fill="none" stroke="#ff5566" stroke-width="3"/><text id="ln" x="110" y="117" text-anchor="middle" fill="#f3ead8" font-size="22"></text></svg></div>
+<nav id="nav"></nav><main id="m"></main><script>
+// ===== EDIT ONLY THIS PART =====
+const ME={name:'Adithya Kumar',usn:'Add your USN',roll:'Add your roll number',branch:'Mechanical Engineering',email:'Add your email',about:'I am a Mechanical Engineering student at KLE Technological University. I am learning how linear algebra helps model and solve engineering problems.',photo:''};
+// Google Drive photo IDs of your notes, chapter 1 to 8
+const NOTES=['','','','','','','',''];
+const REFLECT=['What I understood: ','What was hard, and how I got past it: ','Where I will use it: '];
+// ===============================
+const S=[
+['Two-mass spring system','Wall, k₁=100 N/m, mass 1, k₂=200 N/m, mass 2. Loads are 0 N and 500 N. Find the displacements, then double the load.',
+`[300 -200; -200 200] [x1; x2] = [0; 500]
+Add the rows: 100 x1 = 500, so x1 = 5 m
+Row 2: 200 x2 = 500 + 1000, so x2 = 7.5 m
+Load 1000 N: x1 = 10 m, x2 = 15 m`,'Doubling the load doubles both displacements, because the system is linear.'],
+['Truss joint by LU decomposition','Solve Ax = b for member forces: A = [1 0 0.6; 0 -1 0.8; 0 1 0.8], b = [0, 0, 10] kN.',
+`Only one step: R3 = R3 + R2, so l32 = -1
+L = [1 0 0; 0 1 0; 0 -1 1]
+U = [1 0 0.6; 0 -1 0.8; 0 0 1.6]
+Ly = b: y = [0, 0, 10]
+Ux = y: F3 = 6.25, F2 = 5, F1 = -3.75 kN
+Check: -3.75 + 0.6(6.25) = 0`,'The negative F1 acts opposite to its assumed direction.'],
+['Drone held by three cables','F₁=(1,0,2), F₂=(0,1,1), F₃=(1,1,3). Are the cable forces independent?',
+`det[F1 F2 F3] = 1(3-1) + 1(0-2) = 0
+So they are dependent: F3 = F1 + F2
+Basis {F1, F2}, dimension 2`,'The cables only span a plane, so they cannot resist a general force in 3D.'],
+['Stress on a rotated plane','σx=60, σy=30, τxy=40 MPa. Find the stresses at θ=45°.',
+`c = cos45, s = sin45, so c² = s² = sc = 0.5
+σx' = 60c² + 30s² + 2(40)sc = 85 MPa
+σy' = 60s² + 30c² - 2(40)sc = 5 MPa
+τ' = (30-60)sc + 40(c²-s²) = -15 MPa
+Check: 85 + 5 = 60 + 30`,'Rotating the axes changes the components, while their normal-stress sum stays the same.'],
+['Spring calibration by QR','Force x = 5,10,15,20 N and extension y = 2.9,5.8,8.7,12.1 cm. Fit y = θ₀ + θ₁x.',
+`q1 = [1,1,1,1]/2
+q2 = [-7.5,-2.5,2.5,7.5]/11.180
+R = [2 25; 0 11.180],  Qᵀy = [14.75; 6.820]
+Rθ = Qᵀy: θ1 = 0.61, θ0 = -0.25
+Residuals: 0.10, -0.05, -0.20, 0.15`,'The spring stretches about 0.61 cm per newton.'],
+['Two-storey building vibration','M = 1000 I kg, K = [40000 -20000; -20000 20000] N/m. Find frequencies and modes.',
+`det(K - ω²M) = 0,  λ = ω²
+λ² - 60λ + 400 = 0, so λ = 7.64, 52.36
+ω1 = 2.76 rad/s, mode [1, 1.618]
+ω2 = 7.24 rad/s, mode [1, -0.618]`,'Floors sway together in mode 1 and oppositely in mode 2. Both λ are positive, so the undamped motion stays bounded.'],
+['Column stiffness and stability','K = [5 -5; -5 5]. Find its eigenvalues and judge stability.',
+`det(K - λI) = λ² - 10λ = 0
+λ = 0, mode [1, 1] (floppy)
+λ = 10, mode [1, -1] (stiff)
+Energy U = 2.5 (x1 - x2)² ≥ 0`,'K is positive semidefinite: neutrally stable. The zero-energy mode is the warning sign of buckling.'],
+['Robot Jacobian by SVD','A = [0.5 0.4 0.1; 0.1 0.3 0.5] maps joint speeds to tip velocity.',
+`AAᵀ = [0.42 0.22; 0.22 0.35]
+λ = 0.608, 0.162
+σ1 = 0.780, σ2 = 0.403
+u1 = [0.761, 0.649], u2 = [-0.649, 0.761]
+v1 = [0.571, 0.640, 0.514]
+v2 = [-0.617, -0.078, 0.784]
+v3 = [0.540, -0.763, 0.350] (null space)
+A = σ1 u1 v1ᵀ + σ2 u2 v2ᵀ`,'Both σ are non-zero, so the arm is not singular here. It moves the tip 1.94 times more easily along u1 than u2.']];
+
+const LAB=[["Exp 1: Spring and block system", "import numpy as np\nk1,k2,k3,k4,k5,k6=100,200,300,500,400,150\nK=np.array([[k2+k5+k6,-k2,-k6,0],[-k2,k1+k2+k3,-k3,-k1],\n [-k6,-k3,k3+k4+k6,-k4],[0,-k1,-k4,k1+k4]])\nF=np.array([20,10,30,30])   # kN, with k taken in kN/m\nx=np.linalg.solve(K,F)\n\nimport matplotlib.pyplot as plt\nprint(x)\nplt.bar(range(1,len(x)+1),x)\nplt.title('Exp 1: Spring and block system'); plt.xlabel('Index'); plt.ylabel('Value')\nplt.show()", [0.225, 0.402, 0.455, 0.497], "Displacements u1 to u4 (m), taking the stiffness values as kN/m. All blocks move in the direction of the loads."], ["Exp 2: Triangular truss, 600 N", "import numpy as np\nA=np.array([[-.6,.6,0],[-.8,-.8,0],[0,-.6,-1]])\nx=np.linalg.solve(A,[0,600,0])\n\nimport matplotlib.pyplot as plt\nprint(x)\nplt.bar(range(1,len(x)+1),x)\nplt.title('Exp 2: Triangular truss, 600 N'); plt.xlabel('Index'); plt.ylabel('Value')\nplt.show()", [-375.0, -375.0, 225.0], "F1, F2, F3 (N). Negative is compression, positive is tension."], ["Exp 3: Gauss elimination, acid mixing", "import numpy as np\nM=np.array([[.3,.9,0,400],[.2,0,.75,300],[1,1,1,1000]],float)\nfor k in range(3):\n    for i in range(k+1,3):\n        M[i]-=M[i,k]/M[k,k]*M[k]\nx=np.zeros(3)\nfor i in (2,1,0):\n    x[i]=(M[i,3]-M[i,:3]@x)/M[i,i]\n\nimport matplotlib.pyplot as plt\nprint(x)\nplt.bar(range(1,len(x)+1),x)\nplt.title('Exp 3: Gauss elimination, acid mixing'); plt.xlabel('Index'); plt.ylabel('Value')\nplt.show()", [388.889, 314.815, 296.296], "Masses of the three streams (kg). They add up to 1000 kg."], ["Exp 4: LU decomposition", "import numpy as np\nfrom scipy.linalg import lu\nA=np.array([[4,3,-5],[-4,-5,7],[8,6,-8]],float)\nb=np.array([2,-4,6])\nP,L,U=lu(A)\ny=np.linalg.solve(L,P.T@b)\nx=np.linalg.solve(U,y)\n\nimport matplotlib.pyplot as plt\nprint(x)\nplt.bar(range(1,len(x)+1),x)\nplt.title('Exp 4: LU decomposition'); plt.xlabel('Index'); plt.ylabel('Value')\nplt.show()", [0.25, 2.0, 1.0], "F1, F2, F3. L and U can be reused for any new load vector."], ["Exp 7: Stress transformation, 40\u00b0", "import numpy as np\nt=np.radians(40); c,s=np.cos(t),np.sin(t)\nT=np.array([[c*c,s*s,2*s*c],[s*s,c*c,-2*s*c],[-s*c,s*c,c*c-s*s]])\nx=T@[110,-30,45]\n\nimport matplotlib.pyplot as plt\nprint(x)\nplt.bar(range(1,len(x)+1),x)\nplt.title('Exp 7: Stress transformation, 40\u00b0'); plt.xlabel('Index'); plt.ylabel('Value')\nplt.show()", [96.472, -16.472, -61.122], "Normal, transverse and shear stress on the weld axes (MPa)."], ["Exp 8: Spring-mass frequencies", "import numpy as np\nK=np.array([[2000,-1000],[-1000,1000]])\nw2,modes=np.linalg.eigh(K)   # unit masses\nx=np.sqrt(w2)\n\nimport matplotlib.pyplot as plt\nprint(x)\nplt.bar(range(1,len(x)+1),x)\nplt.title('Exp 8: Spring-mass frequencies'); plt.xlabel('Index'); plt.ylabel('Value')\nplt.show()", [19.544, 51.167], "Natural frequencies (rad/s). Mode 1 is in phase, mode 2 is out of phase."]];
+const $=i=>document.getElementById(i),drive=i=>'https://drive.google.com/thumbnail?id='+i+'&sz=w1200';
+const lines=s=>'<pre>'+s.split('\n').map((l,i)=>`<span style="animation-delay:${i*.25}s">${l}</span>`).join('')+'</pre>';
+const chap=i=>{const q=S[i];return `<div class="card" id="c${i}"><h3>Chapter ${i+1}: ${q[0]}</h3><p>${q[1]}</p><canvas></canvas>${lines(q[2])}<p><b>Engineering meaning:</b> ${q[3]}</p><h3>My notes</h3>${NOTES[i]?`<img src="${drive(NOTES[i])}" alt="Notes for chapter ${i+1}">`:'<div class="note">Notes image goes here</div>'}</div>`};
+const G=[['2x + y + z = 7\n4x + 3y + 3z = 19\n2x + 4y + 5z = 25','Write the system, then put coefficients and right side in one augmented matrix.'],
+['[2 1 1 | 7]\n[4 3 3 | 19]\n[2 4 5 | 25]','The first pivot is 2. We want zeros below it. Row operations do not change the solution.'],
+['[2 1 1 | 7]\n[0 1 1 | 5]\n[2 4 5 | 25]','R2 = R2 - 2 R1. The multiplier is 4/2 = 2.'],
+['[2 1 1 | 7]\n[0 1 1 | 5]\n[0 3 4 | 18]','R3 = R3 - 1 R1. The multiplier is 2/2 = 1. Column 1 is done.'],
+['[2 1 1 | 7]\n[0 1 1 | 5]\n[0 0 1 | 3]','R3 = R3 - 3 R2, using the second pivot, 1. This is row echelon form, with three pivots: rank 3, one unique solution.'],
+['z = 3\ny + 3 = 5, so y = 2\n2x + 2 + 3 = 7, so x = 1','Back substitution: solve from the bottom row upwards.'],
+['2(1)+2+3 = 7\n4(1)+3(2)+3(3) = 19\n2(1)+4(2)+5(3) = 25','Check in the original equations. All three hold, so (x, y, z) = (1, 2, 3).']];
+const units=[[0,1,2],[3,4,5],[6,7]];
+const V={
+Home:`<div class="hero"><p>Linear Algebra Portfolio · 26EMAB201</p><div class="big">EXPLORE MY<br>PORTFOLIO</div>${ME.photo?`<img src="${drive(ME.photo)}" alt="${ME.name}">`:'<div class="ph">Your photo</div>'}<h2>Hi, I'm ${ME.name}</h2><span id="role">Mechanical student</span></div><div class="card"><h2>About me</h2><p>${ME.about}</p><p>${ME.usn} · ${ME.roll} · ${ME.branch}<br>KLE Technological University, Semester III, 2026-27</p></div>`,
+Index:`<h2>Course index</h2><div class="stage"><div class="ring">${[...Array(8)].map((_,i)=>`<button style="transform:rotateY(${i*45}deg) translateZ(230px)" onclick="go(${i<3?3:i<6?4:5},${i})">Chapter ${i+1}</button>`).join('')}</div></div><div class="card"><table id="idx"></table></div>`,
+Outcomes:`<div class="mq"><div>SOLVE · MODEL · ANALYSE · SOLVE · MODEL · ANALYSE · </div></div><h2>Course learning outcomes</h2>${['Represent engineering systems as Ax = b and identify the system matrix, unknown and load vector.','Solve Ax = b by Gaussian elimination and LU decomposition and interpret the result.','Use span, independence, basis, dimension and linear transformations.','Use orthogonality, projections and least squares for best-fit solutions.','Use eigenvalues, eigenvectors and diagonalisation for dynamics and stability.','Use positive definiteness for stability and SVD for data analysis.'].map((t,i)=>`<div class="card"><b>CO${i+1}</b> · ${t}<br><small>Maps to PO1 (High)</small></div>`).join('')}<h2>Program learning</h2><div class="card"><p><b>PO1</b>, competency 1.1: demonstrate competence in mathematical problem solving.</p><p><b>PI 1.1.2:</b> use linear algebra and matrix methods to model and solve engineering systems.</p><p><b>PI 1.1.5:</b> use numerical and computational tools and programming to solve models.</p></div>`,
+'Unit 1':'<h2>Unit 1 theory</h2>'+units[0].map(chap).join(''),
+'Unit 2':'<h2>Unit 2 theory</h2>'+units[1].map(chap).join(''),
+'Unit 3':'<h2>Unit 3 theory</h2>'+units[2].map(chap).join(''),
+Lab:'<h2>Lab: six problems</h2>'+LAB.map(l=>{const m=Math.max(...l[2].map(Math.abs));return `<div class="card"><h3>${l[0]}</h3><details><summary>Python code</summary><pre>${l[1].replace(/</g,'&lt;')}</pre></details>${l[2].map((v,i)=>`<div>Value ${i+1}: ${v}</div><div class="bar" style="width:${Math.abs(v)/m*100}%"></div>`).join('')}<p>${l[3]}</p></div>`}).join(''),
+'Self-learning':`<h2>Gaussian elimination</h2><p>Turn the matrix into a staircase of zeros, then solve from the bottom up.</p><div class="card"><div class="big" id="gn"></div><div id="gb"></div><button onclick="step(-1)">Back</button> <button onclick="step(1)">Next step</button></div><div class="card"><p><b>Three allowed row operations:</b> swap two rows, multiply a row by a non-zero number, add a multiple of one row to another.</p><p><b>Watch for:</b> a zero pivot means swap rows. A row [0 0 0 | c] with c ≠ 0 means no solution. A full row of zeros leaves fewer pivots, so with a consistent system there are infinitely many solutions.</p></div>`,
+Contact:`<h2>Reflections</h2>${REFLECT.map(r=>`<div class="card">${r}</div>`).join('')}<div class="big">LET'S TALK</div><p style="text-align:center">${ME.name}<br>${ME.email}<br>${ME.branch}, KLE Tech</p>`};
+const K=Object.keys(V);
+K.forEach((k,i)=>{$('nav').innerHTML+=`<button onclick="go(${i})">${k}</button>`;$('m').innerHTML+=`<section class="v">${V[k]}</section>`});
+$('idx').innerHTML=S.map((q,i)=>`<tr><td>${i+1}</td><td>${q[0]}</td><td>Unit ${i<3?1:i<6?2:3}</td></tr>`).join('');
+function go(n,ch){document.querySelectorAll('.v').forEach((e,i)=>e.classList.toggle('on',i==n));[...$('nav').children].forEach((e,i)=>e.classList.toggle('on',i==n));scrollTo(0,0);if(ch!=null)$('c'+ch).scrollIntoView()}
+let g=0;function step(d){g=Math.max(0,Math.min(G.length-1,g+d));$('gn').textContent=g+1+' / '+G.length;$('gb').innerHTML=lines(G[g][0])+`<p>${G[g][1]}</p>`}
+step(0);go(0);$('ln').textContent=ME.name;
+const R=['Mechanical student','Problem solver','Python learner'];let r=0;
+setInterval(()=>{const e=$('role');e.style.transform='rotateX(90deg)';setTimeout(()=>{e.textContent=R[++r%3];e.style.transform=''},350)},2500);
+let t=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+let c,ink,hi,red;
+function line(p,col=ink,w=2){c.strokeStyle=col;c.lineWidth=w;c.beginPath();p.forEach((a,i)=>i?c.lineTo(...a):c.moveTo(...a));c.stroke()}
+function box(x,y){line([[x-18,y-18],[x+18,y-18],[x+18,y+18],[x-18,y+18],[x-18,y-18]],hi)}
+function spring(a,b,y){const p=[[a,y]];for(let i=1;i<12;i++)p.push([a+(b-a)*i/12,y+(i%2?9:-9)]);p.push([b,y]);line(p)}
+function txt(s,x,y){c.fillStyle=ink;c.fillText(s,x,y)}
+const D=[
+(w,s)=>{const a=w*.3+s*20,b=w*.65+s*30;line([[20,60],[20,160]]);spring(20,a-18,110);box(a,110);spring(a+18,b-18,110);box(b,110);txt('x1 = 5 m',a-22,160);txt('x2 = 7.5 m',b-25,160)},
+(w,s)=>{const o=[w/2,110],k=1+s*.08;[[-90,0,'F1 = -3.75',red],[0,-85,'F2 = 5',hi],[80,60,'F3 = 6.25',hi]].forEach(([x,y,n,col])=>{const e=[o[0]+x*k,o[1]+y*k];line([o,e],col,5);txt(n,e[0]-25,e[1]+(y<0?-8:18))})},
+(w,s)=>{const a=t*.6,P=([x,y,z])=>[w/2+(x*Math.cos(a)-y*Math.sin(a))*55,170-z*40+(x*Math.sin(a)+y*Math.cos(a))*18];const o=P([0,0,0]);line([o,P([1,0,2]),P([1,1,3]),P([0,1,1]),o],ink,1);[[1,0,2,'F1'],[0,1,1,'F2'],[1,1,3,'F3']].forEach(v=>{line([o,P(v)],hi,3);txt(v[3],...P(v))})},
+(w,s)=>{const a=(s+1)*Math.PI/8,P=(x,y)=>[w/2+x*Math.cos(a)-y*Math.sin(a),110-x*Math.sin(a)-y*Math.cos(a)];line([P(-55,-55),P(55,-55),P(55,55),P(-55,55),P(-55,-55)]);line([P(55,0),P(95,0)],hi,4);line([P(0,55),P(0,95)],red,4);txt('θ = '+Math.round(a*180/Math.PI)+'°',12,20)},
+(w,s)=>{const X=x=>30+x*(w-60)/22,Y=y=>200-y*14,k=run?Math.min(1,(t%5)/2):1;line([[30,10],[30,200],[w-20,200]],ink,1);[[5,2.9],[10,5.8],[15,8.7],[20,12.1]].forEach(([x,y])=>{line([[X(x),Y(y)],[X(x),Y(.61*x-.25)]],red);c.fillStyle=ink;c.beginPath();c.arc(X(x),Y(y),4,0,7);c.fill()});line([[X(1),Y(.36)],[X(1+20*k),Y(.36+12.2*k)]],hi,3)},
+w=>{[[2.76,1,1.618,.3],[7.24,1,-.618,.7]].forEach(([f,a,b,p],i)=>{const x=w*p,m=Math.sin(t*f)*18,u=x+m*a,v=x+m*b;line([[x-45,200],[x+45,200]]);line([[x-30,200],[u-30,125],[v-30,50],[v+30,50],[u+30,125],[x+30,200]]);line([[u-30,125],[u+30,125]],hi,5);line([[v-30,50],[v+30,50]],hi,5);txt('Mode '+(i+1),x-20,25)})},
+(w,s)=>{const m=s*35;[[w*.28,m,m,'λ = 0: slides, no stretch'],[w*.72,m,-m,'λ = 10: spring resists']].forEach(([x,a,b,n])=>{const p=x-45+a*.5,q=x+45+b*.5;box(p,100);box(q,100);spring(p+18,q-18,100);txt(n,x-70,170)})},
+(w,s)=>{const k=run?(1-Math.cos(t))/2:1,P=a=>{const x=Math.cos(a),y=Math.sin(a),p=.78*x*k+x*(1-k),q=.403*y*k+y*(1-k),r=.707*k;return[w/2+90*(p*Math.cos(r)-q*Math.sin(r)),110-90*(p*Math.sin(r)+q*Math.cos(r))]};line([...Array(61)].map((_,i)=>P(i*Math.PI/30)),hi,3);line([[w/2,110],P(0)]);line([[w/2,110],P(Math.PI/2)],red);txt('Unit circle to velocity ellipse',12,20)}];
+
+const cv=[...document.querySelectorAll('canvas')];let last=0;
+function frame(now){if(run)t+=Math.min(.05,(now-last)/1000);last=now;
+const st=getComputedStyle(document.documentElement);[ink,hi,red]=['--ink','--hi','--red'].map(v=>st.getPropertyValue(v));
+cv.forEach((e,i)=>{const b=e.getBoundingClientRect();if(!b.width||b.bottom<0||b.top>innerHeight)return;const d=devicePixelRatio;e.width=b.width*d;e.height=220*d;c=e.getContext('2d');c.scale(d,d);c.font='14px Barlow';D[i](b.width,Math.sin(t*2))});
+requestAnimationFrame(frame)}requestAnimationFrame(frame);
+</script></body></html>
