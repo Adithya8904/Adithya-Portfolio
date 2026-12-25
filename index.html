@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adithya | Linear Algebra Portfolio</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #071426;
+  color: #eaf4ff;
+  line-height: 1.7;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #0b1d34;
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1674bd;
+}
+
+.logo {
+  color: #35c6ff;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+nav a:hover {
+  color: #35c6ff;
+}
+
+section {
+  padding: 75px 8%;
+  scroll-margin-top: 65px;
+}
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(circle at top right, #123e68, transparent 45%),
+    linear-gradient(135deg, #071426, #102c4b);
+}
+
+.hero h1 {
+  font-size: clamp(35px, 7vw, 65px);
+  color: #38caff;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px #1689d6; }
+  to { text-shadow: 0 0 25px #38caff; }
+}
+
+.hero p {
+  margin: 12px 0;
+  font-size: 18px;
+}
+
+.profile {
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  border: 4px solid #35c6ff;
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 11px 22px;
+  margin-top: 18px;
+  background: #087dc1;
+  color: white;
+  border-radius: 25px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #24bfff;
+  color: #061629;
+}
+
+h2 {
+  color: #35c6ff;
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+h3 {
+  color: #77d8ff;
+  margin: 15px 0 8px;
+}
+
+.card {
+  background: #102640;
+  border: 1px solid #20547c;
+  border-radius: 14px;
+  padding: 22px;
+  margin: 18px 0;
+  transition: 0.3s;
+  animation: appear 0.8s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #35c6ff;
+  box-shadow: 0 0 15px #087dc155;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.unit-title {
+  text-align: center;
+  padding: 20px;
+  border: 1px solid #35c6ff;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  background: #102b49;
+}
+
+.formula {
+  background: #061629;
+  color: #6cddff;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 18px;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+details {
+  background: #0b1d34;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 9px;
+  border: 1px solid #20547c;
+}
+
+summary {
+  color: #65d5ff;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.step {
+  padding: 12px;
+  margin: 10px 0;
+  border-left: 3px solid #35c6ff;
+  background: #0b1d34;
+  animation: appear 0.7s ease;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-x: auto;
+  background: #061629;
+  color: #8fe5ff;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #0b1d34;
+  color: #9bc5e3;
+}
+
+.small {
+  color: #a7c6df;
+  font-size: 14px;
+}
+
+ul {
+  padding-left: 22px;
+}
+
+@media(max-width:700px) {
+  header {
+    flex-direction: column;
+    gap: 10px;
+  }
+  nav {
+    justify-content: center;
+  }
+  section {
+    padding: 55px 5%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MY MATH PORTFOLIO</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#unit1">Unit 1</a>
+    <a href="#unit2">Unit 2</a>
+    <a href="#unit3">Unit 3</a>
+    <a href="#lab">Lab</a>
+    <a href="#conclusion">Conclusion</a>
+  </nav>
+</header>
+
+<!-- PAGE 1: INTRODUCTION -->
+
+<section class="hero" id="home">
+
+  <!-- Add your photo as profile.jpg -->
+  <img src="profile.jpg" class="profile"
+       alt="My Profile Photo"
+       onerror="this.style.display='none'">
+
+  <p>WELCOME TO MY DIGITAL PORTFOLIO</p>
+
+  <h1>ADITHYA KUMAR</h1>
+
+  <h3>Linear Algebra | Engineering Mathematics</h3>
+
+  <p>B.Tech Mechanical Engineering</p>
+  <p>KLE Technological University</p>
+  <p>Academic Year: 2026–2027</p>
+
+  <p class="small">
+    Learning Mathematics Through Engineering Applications
+  </p>
+
+  <a href="#unit1" class="btn">Explore My Portfolio ↓</a>
+
+</section>
+
+<!-- INTRODUCTION -->
+
+<section id="about">
+  <h2>About Me</h2>
+
+  <div class="card">
+    <h3>Introduction</h3>
+    <p>
+      Hello! My name is Adithya Kumar. I am a Mechanical
+      Engineering student at KLE Technological University.
+      This digital portfolio presents my learning journey
+      in Linear Algebra.
+    </p>
+
+    <h3>My Learning Objectives</h3>
+    <ul>
+      <li>Understand mathematical concepts.</li>
+      <li>Learn matrix operations and vector spaces.</li>
+      <li>Solve engineering problems.</li>
+      <li>Apply mathematics using Python and MATLAB.</li>
+      <li>Understand real-world engineering applications.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- UNIT 1 -->
+
+<section id="unit1">
+
+<div class="unit-title">
+  <h2>UNIT 1</h2>
+  <p>Fundamentals of Linear Algebra</p>
+</div>
+
+<!-- CHAPTER 1 -->
+
+<div class="card">
+<h2>Chapter 1: Why Linear Algebra for Engineers?</h2>
+
+<h3>Introduction</h3>
+<p>
+Linear Algebra is an important branch of mathematics
+used to solve engineering problems involving equations,
+vectors and matrices.
+</p>
+
+<h3>Important Concepts</h3>
+<ul>
+<li>Linear Algebra in Engineering</li>
+<li>Matrix representation</li>
+<li>Core equation Ax = b</li>
+<li>Truss equilibrium</li>
+<li>Spring-mass systems</li>
+</ul>
+
+<div class="formula">
+Ax = b
+<br>
+A = System Matrix, x = Unknowns, b = Applied Loads
+</div>
+
+<h3>Animated Example</h3>
+<div class="step">
+Step 1: 2x + y = 5
+</div>
+<div class="step">
+Step 2: x + y = 3
+</div>
+<div class="step">
+Step 3: Subtract equations: x = 2
+</div>
+<div class="step">
+Step 4: Substitute x = 2: y = 1
+</div>
+<div class="formula">Final Answer: x = 2, y = 1</div>
+
+<h3>Question and Notes</h3>
+
+<details>
+<summary>Q1. Why do engineers use matrix equations?</summary>
+<p>
+Matrix equations combine multiple equations into one
+system. They make engineering calculations easier,
+organized and suitable for computer solutions.
+</p>
+</details>
+
+<details>
+<summary>Q2. What is the importance of linearity?</summary>
+<p>
+Linearity means that doubling an applied load doubles
+the response in a linear system. This simplifies
+engineering calculations.
+</p>
+</details>
+
+<details>
+<summary>Q3. What does Ax = b represent?</summary>
+<p>
+A represents the system coefficients, x represents
+unknown variables and b represents external loads
+or known values.
+</p>
+</details>
+
+</div>
+
+<!-- CHAPTER 2 -->
+
+<div class="card">
+<h2>Chapter 2: Gaussian Elimination and LU Decomposition</h2>
+
+<h3>Introduction</h3>
+<p>
+Gaussian Elimination is a method for solving systems
+of linear equations using elementary row operations.
+</p>
+
+<h3>Important Concepts</h3>
+<ul>
+<li>REF and RREF</li>
+<li>Pivoting</li>
+<li>Elementary row operations</li>
+<li>Back substitution</li>
+<li>LU Decomposition</li>
+</ul>
+
+<div class="formula">
+Ax = b
+<br>
+A = LU
+</div>
+
+<h3>Animated Solved Example</h3>
+
+<details open>
+<summary>Click to see step-by-step solution</summary>
+
+<div class="step">Step 1: x + y = 5</div>
+<div class="step">Step 2: 2x - y = 1</div>
+<div class="step">Step 3: Add both equations: 3x = 6</div>
+<div class="step">Step 4: x = 2</div>
+<div class="step">Step 5: Substitute: y = 3</div>
+
+<div class="formula">Answer: x = 2, y = 3</div>
+</details>
+
+<h3>Questions and Notes</h3>
+
+<details>
+<summary>Q1. What is Gaussian Elimination?</summary>
+<p>
+It is a numerical technique used to solve linear
+equations by converting the coefficient matrix
+into upper triangular form.
+</p>
+</details>
+
+<details>
+<summary>Q2. What is LU Decomposition?</summary>
+<p>
+LU decomposition represents a square matrix as
+the product of a lower triangular matrix L
+and an upper triangular matrix U.
+</p>
+</details>
+
+<details>
+<summary>Q3. What is pivoting?</summary>
+<p>
+Pivoting is the process of selecting a suitable
+pivot element to improve numerical stability
+during elimination.
+</p>
+</details>
+
+</div>
+
+<!-- CHAPTER 3 -->
+
+<div class="card">
+<h2>Chapter 3: Vector Spaces</h2>
+
+<h3>Introduction</h3>
+<p>
+A vector space is a collection of vectors that
+satisfies vector addition and scalar multiplication
+properties.
+</p>
+
+<h3>Important Concepts</h3>
+<ul>
+<li>Vectors and vector spaces</li>
+<li>Linear combinations</li>
+<li>Span and subspaces</li>
+<li>Linear independence</li>
+<li>Basis and dimension</li>
+<li>Four fundamental subspaces</li>
+</ul>
+
+<div class="formula">
+v = (x, y)
+<br>
+u + v = (x₁+x₂, y₁+y₂)
+</div>
+
+<h3>Animated Example</h3>
+<div class="step">Vector A = (2, 3)</div>
+<div class="step">Vector B = (-1, 5)</div>
+<div class="step">Add vectors: (2-1, 3+5)</div>
+<div class="formula">Result = (1, 8)</div>
+
+<h3>Questions and Notes</h3>
+
+<details>
+<summary>Q1. Define vector space.</summary>
+<p>
+A vector space is a non-empty set of vectors
+closed under vector addition and scalar multiplication.
+</p>
+</details>
+
+<details>
+<summary>Q2. What is linear independence?</summary>
+<p>
+A set of vectors is linearly independent if
+no vector can be expressed as a linear combination
+of the other vectors.
+</p>
+</details>
+
+<details>
+<summary>Q3. Define basis and dimension.</summary>
+<p>
+A basis is a linearly independent spanning set.
+Dimension is the number of vectors in a basis.
+</p>
+</details>
+
+</div>
+</section>
+
+<!-- UNIT 2 -->
+
+<section id="unit2">
+
+<div class="unit-title">
+<h2>UNIT 2</h2>
+<p>Transformations, Orthogonality and Dynamics</p>
+</div>
+
+<div class="card">
+<h2>Chapter 4: Linear Transformations</h2>
+
+<h3>Introduction</h3>
+<p>
+A linear transformation maps vectors from one vector
+space to another while preserving addition
+and scalar multiplication.
+</p>
+
+<h3>Important Concepts</h3>
+<ul>
+<li>Rotation</li>
+<li>Scaling</li>
+<li>Reflection</li>
+<li>Transformation matrices</li>
+<li>Robotic arm applications</li>
+</ul>
+
+<div class="formula">
+T(v) = Av
+</div>
+
+<h3>Animated Example</h3>
+<div class="step">Original vector: (2, 1)</div>
+<div class="step">Transformation matrix: [[2, 0], [0, 2]]</div>
+<div class="step">Multiply matrix and vector.</div>
+<div class="formula">New vector = (4, 2)</div>
+
+<h3>Questions and Notes</h3>
+<details>
+<summary>Q1. Define linear transformation.</summary>
+<p>
+A linear transformation is a function between
+vector spaces that preserves vector addition
+and scalar multiplication.
+</p>
+</details>
+
+<details>
+<summary>Q2. Give engineering applications.</summary>
+<p>
+Linear transformations are used in robotics,
+computer graphics, coordinate transformations
+and mechanical motion analysis.
+</p>
+</details>
+</div>
+
+<div class="card">
+<h2>Chapter 5: Orthogonality and Least Squares</h2>
+
+<h3>Introduction</h3>
+<p>
+Orthogonality describes perpendicular vectors.
+Least Squares is a method used to find the best
+approximate solution to an overdetermined system.
+</p>
+
+<h3>Important Concepts</h3>
+<ul>
+<li>Dot product</li>
+<li>Orthogonal vectors</li>
+<li>Projection</li>
+<li>Least Squares method</li>
+<li>QR decomposition</li>
+</ul>
+
+<div class="formula">
+u · v = 0
+<br>
+AᵀAx = Aᵀb
+</div>
+
+<h3>Animated Example</h3>
+<div class="step">Vector A = (1, 0)</div>
+<div class="step">Vector B = (0, 1)</div>
+<div class="step">Dot product = (1×0) + (0×1)</div>
+<div class="formula">Answer = 0 (Orthogonal)</div>
+
+<h3>Questions and Notes</h3>
+<details>
+<summary>Q1. What is orthogonality?</summary>
+<p>
+Two vectors are orthogonal when their dot product
+is equal to zero.
+</p>
+</details>
+
+<details>
+<summary>Q2. What is the Least Squares method?</summary>
+<p>
+It minimizes the sum of squared errors between
+observed values and predicted values.
+</p>
+</details>
+</div>
+
+<div class="card">
+<h2>Chapter 6: Eigenvalues, Eigenvectors and Dynamics</h2>
+
+<h3>Introduction</h3>
+<p>
+Eigenvalues and eigenvectors help engineers
+understand vibration, natural frequencies,
+mode shapes and dynamic system behaviour.
+</p>
+
+<h3>Important Concepts</h3>
+<ul>
+<li>Determinants</li>
+<li>Eigenvalues</li>
+<li>Eigenvectors</li>
+<li>Diagonalization</li>
+<li>Mode shapes</li>
+<li>Spring-mass systems</li>
+</ul>
+
+<div class="formula">
+Av = λv
+<br>
+det(A - λI) = 0
+</div>
+
+<h3>Animated Example</h3>
+<div class="step">Matrix A = [[2, 0], [0, 3]]</div>
+<div class="step">Eigenvalues are the diagonal elements.</div>
+<div class="step">λ₁ = 2 and λ₂ = 3</div>
+<div class="formula">Eigenvalues = 2, 3</div>
+
+<h3>Questions and Notes</h3>
+<details>
+<summary>Q1. Define eigenvalue and eigenvector.</summary>
+<p>
+For a square matrix A, a non-zero vector v is
+an eigenvector if Av = λv, where λ is its
+corresponding eigenvalue.
+</p>
+</details>
+
+<details>
+<summary>Q2. What is a mode shape?</summary>
+<p>
+A mode shape describes the relative displacement
+pattern of a vibrating system at a particular
+natural frequency.
+</p>
+</details>
+</div>
+</section>
+
+<!-- UNIT 3 -->
+
+<section id="unit3">
+
+<div class="unit-title">
+<h2>UNIT 3</h2>
+<p>Stability and Data Analysis</p>
+</div>
+
+<div class="card">
+<h2>Chapter 7: Positive Definite Matrices and Stability</h2>
+
+<h3>Introduction</h3>
+<p>
+Positive definite matrices are important in
+mechanical engineering, especially in structural
+stability, stiffness and energy analysis.
+</p>
+
+<h3>Important Concepts</h3>
+<ul>
+<li>Quadratic forms</li>
+<li>Positive definite matrices</li>
+<li>Positive semidefinite matrices</li>
+<li>Negative definite matrices</li>
+<li>Structural stability</li>
+</ul>
+
+<div class="formula">
+xᵀKx &gt; 0
+</div>
+
+<h3>Animated Example</h3>
+<div class="step">K = [[2, 0], [0, 3]]</div>
+<div class="step">First leading minor = 2</div>
+<div class="step">Determinant = 6</div>
+<div class="formula">
+Both are positive. K is Positive Definite.
+</div>
+
+<h3>Questions and Notes</h3>
+<details>
+<summary>Q1. Define positive definite matrix.</summary>
+<p>
+A symmetric matrix K is positive definite if
+xᵀKx is greater than zero for every non-zero vector x.
+</p>
+</details>
+
+<details>
+<summary>Q2. Why is positive definiteness important?</summary>
+<p>
+It is used to study stability and positive
+strain energy in mechanical structures.
+</p>
+</details>
+</div>
+
+<div class="card">
+<h2>Chapter 8: Singular Value Decomposition (SVD) and Data Analysis</h2>
+
+<h3>Introduction</h3>
+<p>
+SVD is a matrix factorization method used in
+data analysis, image compression, dimensionality
+reduction and numerical applications.
+</p>
+
+<h3>Important Concepts</h3>
+<ul>
+<li>Singular values</li>
+<li>Orthogonal matrices</li>
+<li>Matrix factorization</li>
+<li>Rank reduction</li>
+<li>Data analysis</li>
+</ul>
+
+<div class="formula">
+A = UΣVᵀ
+</div>
+
+<h3>Animated Example</h3>
+<div class="step">Step 1: Take a matrix A.</div>
+<div class="step">Step 2: Find AᵀA.</div>
+<div class="step">Step 3: Calculate eigenvalues.</div>
+<div class="step">Step 4: Find singular values.</div>
+<div class="formula">
+Final: A = UΣVᵀ
+</div>
+
+<h3>Questions and Notes</h3>
+<details>
+<summary>Q1. What is SVD?</summary>
+<p>
+Singular Value Decomposition expresses a matrix
+as the product of three matrices U, Σ and Vᵀ.
+</p>
+</details>
+
+<details>
+<summary>Q2. What are applications of SVD?</summary>
+<p>
+SVD is used in image compression, data reduction,
+noise filtering and engineering data analysis.
+</p>
+</details>
+</div>
+
+</section>
+
+<!-- LAB SECTION -->
+
+<section id="lab">
+
+<div class="unit-title">
+<h2>LAB SOLVED PROBLEMS</h2>
+<p>Practical Applications of Linear Algebra</p>
+</div>
+
+<div class="card">
+<h2>Lab 1: Gaussian Elimination using Python</h2>
+
+<h3>Problem Statement</h3>
+<p>Solve the following equations:</p>
+<div class="formula">
+2x + y = 5<br>
+x - y = 1
+</div>
+
+<h3>Python Program</h3>
+<pre>
+import numpy as np
+
+A = np.array([[2, 1],
+              [1, -1]])
+
+B = np.array([5, 1])
+
+solution = np.linalg.solve(A, B)
+
+print("Solution:", solution)
+</pre>
+
+<h3>Result</h3>
+<div class="formula">x = 2, y = 1</div>
+</div>
+
+<div class="card">
+<h2>Lab 2: Eigenvalues using Python</h2>
+
+<h3>Python Program</h3>
+<pre>
+import numpy as np
+
+A = np.array([[2, 0],
+              [0, 3]])
+
+values, vectors = np.linalg.eig(A)
+
+print("Eigenvalues:")
+print(values)
+
+print("Eigenvectors:")
+print(vectors)
+</pre>
+</div>
+
+<div class="card">
+<h2>Lab 3: Matrix Operations</h2>
+<pre>
+import numpy as np
+
+A = np.array([[1, 2],
+              [3, 4]])
+
+B = np.array([[2, 0],
+              [1, 2]])
+
+print("Addition:")
+print(A + B)
+
+print("Multiplication:")
+print(A @ B)
+
+print("Determinant:")
+print(np.linalg.det(A))
+</pre>
+</div>
+
+<div class="card">
+<h2>Additional Lab Problems</h2>
+<ul>
+<li>Spring-mass system analysis</li>
+<li>Truss equilibrium problems</li>
+<li>LU Decomposition</li>
+<li>Vector space and basis</li>
+<li>Linear transformations</li>
+<li>Orthogonal projections</li>
+<li>Least Squares approximation</li>
+<li>Eigenvalue analysis of vibration systems</li>
+<li>Positive definiteness of stiffness matrices</li>
+<li>Singular Value Decomposition</li>
+</ul>
+<p class="small">
+Add your actual laboratory questions, handwritten
+solutions, MATLAB programs and output screenshots
+inside these sections.
+</p>
+</div>
+
+</section>
+
+<!-- CONCLUSION -->
+
+<section id="conclusion">
+
+<div class="unit-title">
+<h2>CONCLUSION</h2>
+<p>My Learning Journey</p>
+</div>
+
+<div class="card">
+<h3>Conclusion</h3>
+
+<p>
+Through this Linear Algebra course, I learned
+the fundamentals of matrices, systems of equations,
+vector spaces, linear transformations, orthogonality,
+eigenvalues and matrix decomposition.
+</p>
+
+<p>
+I understood how mathematical concepts are applied
+in mechanical engineering problems such as truss
+analysis, spring-mass systems, structural stability
+and vibration analysis.
+</p>
+
+<p>
+This portfolio represents my learning,
+problem-solving skills and practical understanding
+of engineering mathematics.
+</p>
+
+<h3>Thank You!</h3>
+<p>Created by: Adithya Kumar</p>
+<p>Mechanical Engineering</p>
+<p>KLE Technological University</p>
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Adithya Kumar | Linear Algebra Portfolio</p>
+<p>Designed with HTML, CSS and JavaScript</p>
+</footer>
+
+<script>
+// Smooth reveal animation when sections enter the screen
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.style.opacity = 1;
+      entry.target.style.transform = "translateY(0)";
+    }
+  });
+});
+
+document.querySelectorAll(".card").forEach(card => {
+  card.style.opacity = 0;
+  card.style.transform = "translateY(20px)";
+  observer.observe(card);
+});
+</script>
+
+</body>
+</html>
